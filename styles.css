@@ -2379,3 +2379,120 @@ summary:focus-visible {
     min-height: 350px;
     border: 0;
 }
+
+
+/* PREMIUM FULL-BLEED HERO INSPIRED BY THE REFERENCE */
+.hero-reference {
+    min-height: min(900px, 100svh);
+    grid-template-columns: minmax(0, 1fr) minmax(280px, .72fr);
+    padding-top: 170px;
+    padding-bottom: 110px;
+    background: #080a0b;
+}
+.hero-reference .hero-background { background: #080a0b; }
+.hero-reference .hero-backdrop {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 42%; opacity: .43;
+    filter: saturate(.72);
+}
+.hero-reference .hero-backdrop-shade {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(5,7,8,.98) 0%, rgba(5,7,8,.86) 42%, rgba(5,7,8,.3) 100%),
+                linear-gradient(0deg, rgba(5,7,8,.8), transparent 55%);
+}
+.hero-reference .hero-grid { opacity: .08; mask-image: none; }
+.hero-reference .hero-glow { background: rgba(190,160,105,.12); }
+.hero-reference .hero-content {
+    max-width: 850px; margin: 0; padding-right: 0;
+}
+.hero-reference .eyebrow span { background: #c8ad78; }
+.hero-reference .hero h1,
+.hero-reference h1 {
+    max-width: 850px; text-transform: uppercase;
+    font-size: clamp(58px, 8vw, 122px); line-height: .88;
+    letter-spacing: -.075em;
+}
+.hero-reference h1 em { color: #d8c69f; }
+.hero-reference .hero-intro { color: #d0d0cc; max-width: 560px; }
+.hero-reference .button-primary { background: #d8c69f; color: #101112; }
+.hero-reference .button-primary:hover { background: #f0e5ca; }
+.hero-reference .button-secondary { border-color: rgba(216,198,159,.65); }
+.hero-reference .hero-stats { gap: clamp(22px, 4vw, 58px); margin-top: 58px; }
+.hero-reference .hero-stats div { gap: 5px; }
+.hero-reference .hero-stats strong {
+    display: block; color: #eee9dc; font: 800 22px/1 var(--font-display);
+    letter-spacing: -.04em;
+}
+.hero-reference .hero-stats span { color: #b6b5af; font-size: 8px; }
+.hero-reference .hero-visual-card {
+    height: auto; min-height: 400px; align-self: stretch;
+    border: 1px solid rgba(216,198,159,.3); background: rgba(8,10,11,.13);
+    margin: 0; position: relative;
+}
+.hero-reference .hero-visual-card::before {
+    content: ""; position: absolute; inset: 12px;
+    border: 1px solid rgba(255,255,255,.14); pointer-events: none;
+}
+.hero-reference .hero-visual-caption {
+    position: absolute; left: 30px; right: 30px; top: 28px;
+    display: flex; justify-content: space-between; gap: 12px;
+    color: rgba(255,255,255,.75); font-size: 8px; letter-spacing: .18em;
+}
+.hero-reference .floating-detail { left: -35px; bottom: 45px; }
+.hero-reference .hero-scroll { left: 50%; }
+.trust-strip { background: #0a0c0d; }
+.trust-item strong { color: #d7c59d; }
+
+.booking-methods { background: #0e1112; }
+.booking-methods-heading {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px 60px;
+    align-items: end; margin-bottom: 55px;
+}
+.booking-methods-heading .section-number { grid-column: 1 / -1; color: #b5a27b; }
+.booking-methods-heading h2 {
+    font: 700 clamp(45px, 6vw, 86px)/.95 var(--font-display);
+    letter-spacing: -.07em;
+}
+.booking-methods-heading h2 em { color: #cbb98f; }
+.booking-methods-heading > p { max-width: 390px; color: #929694; font-size: 13px; line-height: 1.8; }
+.booking-method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.booking-method {
+    min-height: 330px; padding: clamp(28px, 4vw, 55px);
+    background: #191d1e; border: 1px solid rgba(255,255,255,.1);
+    display: flex; flex-direction: column; align-items: flex-start;
+}
+.booking-method-light { background: #d9d1bf; color: #111; }
+.method-index { font-size: 9px; letter-spacing: .2em; color: #b7a578; }
+.booking-method-light .method-index { color: #75694f; }
+.booking-method h3 {
+    margin-top: 48px; font: 700 clamp(34px, 4vw, 58px)/.95 var(--font-display);
+    letter-spacing: -.06em;
+}
+.booking-method h3 em { color: #b6a47c; }
+.booking-method-light h3 em { color: #77694d; }
+.booking-method p { max-width: 430px; margin: 18px 0 30px; color: #a6aaa7; font-size: 13px; line-height: 1.8; }
+.booking-method-light p { color: #55534d; }
+.booking-method .text-link { margin-top: auto; border-color: rgba(255,255,255,.3); }
+.booking-method-light .text-link { border-color: rgba(0,0,0,.3); }
+
+@media (max-width: 1000px) {
+    .hero-reference { grid-template-columns: 1fr; padding-top: 145px; }
+    .hero-reference .hero-visual-card { display: none; }
+    .hero-reference .hero-content { max-width: 780px; }
+}
+@media (max-width: 700px) {
+    .hero-reference { min-height: 790px; padding: 145px 20px 75px; }
+    .hero-reference .hero-backdrop { object-position: 58% center; opacity: .34; }
+    .hero-reference .hero-backdrop-shade {
+        background: linear-gradient(90deg, rgba(5,7,8,.94), rgba(5,7,8,.66)),
+                    linear-gradient(0deg, rgba(5,7,8,.88), transparent 65%);
+    }
+    .hero-reference h1 { font-size: clamp(52px, 14vw, 82px); }
+    .hero-reference .hero-stats { margin-top: 45px; gap: 14px; }
+    .hero-reference .hero-stats strong { font-size: 17px; }
+    .hero-reference .hero-stats span { font-size: 7px; letter-spacing: .06em; }
+    .booking-methods-heading { grid-template-columns: 1fr; gap: 20px; }
+    .booking-method-grid { grid-template-columns: 1fr; }
+    .booking-method { min-height: 290px; }
+    .booking-method h3 { margin-top: 38px; }
+}
