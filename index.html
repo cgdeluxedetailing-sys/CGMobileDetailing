@@ -14,13 +14,13 @@
     <meta property="og:title" content="CG Mobile Detailing | Showroom Package $419 | Gippsland">
     <meta property="og:description" content="Professional mobile car detailing across Sale and Gippsland, led by the $419 Showroom Package. We come to your home, workplace or property.">
     <meta property="og:url" content="https://www.cgmobiledetailing.com/">
-    <meta property="og:image" content="https://cgdeluxedetailing-sys.github.io/CGMobileDetailing/images/hero.jpeg">
+    <meta property="og:image" content="https://www.cgmobiledetailing.com/images/optimized/hero.webp">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="home.css?v=20261212">
 
     <script type="application/ld+json">
     {
@@ -53,21 +53,18 @@
 </head>
 
 <body id="top">
-
-<div class="page-loader">
-    <div class="loader-mark">CG</div>
-</div>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <header class="site-header">
     <a href="#top" class="brand" aria-label="CG Mobile Detailing home">
-        <img src="images/logo%203.png" alt="CG Mobile Detailing logo" class="brand-logo">
+        <img src="images/logo%203.png" alt="CG Mobile Detailing logo" class="brand-logo" width="80" height="80">
         <span class="brand-copy">
             <strong>CG MOBILE</strong>
             <small>DETAILING</small>
         </span>
     </a>
 
-    <nav class="desktop-nav">
+    <nav class="desktop-nav" aria-label="Main navigation">
         <a href="#services">Services</a>
         <a href="#showroom">Showroom Package</a>
         <a href="#process">How It Works</a>
@@ -75,7 +72,7 @@
         <a href="#faq">FAQ</a>
     </nav>
 
-    <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services" target="_blank" rel="noopener noreferrer" class="header-button">Book Online <span>↗</span></a>
+    <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services" target="_blank" rel="noopener noreferrer" class="header-button">Book Online </a>
 
     <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span>
@@ -83,22 +80,23 @@
     </button>
 </header>
 
-<div class="mobile-menu" id="mobile-menu">
+<nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
     <a href="#services">Services</a>
     <a href="#showroom">Showroom Package</a>
     <a href="#process">How It Works</a>
     <a href="service-areas.html">Service Areas</a>
     <a href="#faq">FAQ</a>
     <a href="tel:0436288675" class="mobile-call">Call 0436 288 675</a>
-</div>
+</nav>
 
 
-<main>
+<main id="main" tabindex="-1">
 
     <!-- CINEMATIC HERO -->
     <section class="hero hero-reference hero-cinematic" aria-labelledby="hero-title">
         <div class="hero-background">
-            <img class="hero-backdrop" src="images/hero.jpeg" alt="" fetchpriority="high" decoding="async">
+            <picture><source media="(max-width: 600px)" srcset="images/optimized/hero-mobile.webp">
+            <img class="hero-backdrop" src="images/optimized/hero.webp" srcset="images/optimized/hero-mobile.webp 720w, images/optimized/hero.webp 1600w" sizes="100vw" width="2500" height="4444" alt="" fetchpriority="high" decoding="async"></picture>
             <div class="hero-backdrop-shade"></div>
             <div class="hero-grain"></div>
         </div>
@@ -109,14 +107,14 @@
         </div>
 
         <div class="hero-content">
-            <div class="eyebrow"><span></span> THE CG STANDARD / EST. GIPPSLAND</div>
+            <div class="eyebrow"><span></span> THE CG STANDARD</div>
             <h1 id="hero-title">More than<br>a <em>clean.</em></h1>
             <p class="hero-intro">
                 Considered care. Exceptional finishes. Professional vehicle detailing across Gippsland, at your place or by drop-off in Sale.
             </p>
             <div class="hero-actions">
-                <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services" target="_blank" rel="noopener noreferrer" class="button button-primary">Book your detail <span>↗</span></a>
-                <a href="#showroom" class="hero-text-link">Discover the showroom package <span>↓</span></a>
+                <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services" target="_blank" rel="noopener noreferrer" class="button button-primary">Book your detail </a>
+                <a href="#showroom" class="hero-text-link">Explore the $419 Showroom Package </a>
             </div>
         </div>
 
@@ -124,8 +122,8 @@
 
         <div class="hero-bottomline">
             <div class="hero-bottom-brand"><strong>CG.</strong><span>MOBILE DETAILING</span></div>
-            <div class="hero-bottom-offer"><span>THE SHOWROOM PACKAGE</span><strong>$419 <small>VALUED</small></strong></div>
-            <a href="#ways-to-book" class="hero-bottom-scroll"><span>SCROLL TO EXPLORE</span><i>↓</i></a>
+            <div class="hero-bottom-offer"><span>THE SHOWROOM PACKAGE</span><strong>$419</strong></div>
+            <a href="#ways-to-book" class="hero-bottom-scroll"><span>Mobile · Drop-off · Local pickup</span></a>
         </div>
     </section>
 
@@ -149,6 +147,44 @@
         </div>
     </section>
 
+
+    <section class="showroom-section section" aria-label="The flagship Showroom Package">
+        <div class="service-feature reveal" id="showroom">
+
+            <div class="service-feature-image">
+                <div class="image-placeholder dark">
+                    <img loading="lazy" decoding="async" src="images/optimized/black-coupe.webp" alt="Black vehicle with a deep glossy finish after detailing">
+                </div>
+
+                <div class="feature-tag">THE CG SHOWROOM STANDARD</div><p class="photo-caption">Real vehicles. Considered care.</p>
+            </div>
+
+            <div class="service-feature-content">
+                <div>
+                    <span class="service-kicker">THE FLAGSHIP DETAIL</span>
+                    <h2>Showroom<br><em>Package</em></h2>
+                </div>
+
+                <div class="service-price">
+                    <small>SHOWROOM PACKAGE</small>
+                    <strong>$419</strong>
+                </div>
+
+                <p>
+                    The detail for falling in love with your car again. Our flagship service is designed to bring your vehicle back to as close to brand new as possible.
+                </p>
+
+                <ul class="showroom-inclusions" aria-label="Showroom Package highlights"><li>Full interior &amp; exterior valet</li><li>Iron &amp; tar removal</li><li>Hand wax or paint sealant</li></ul>
+                <div class="showroom-note"><span>At your place or by drop-off in Sale</span><span>View full inclusions and available times when booking.</span></div>
+                <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services/3ERQLOR2FJU225FZSK3HXTOD" target="_blank" rel="noopener noreferrer" class="button button-light">
+                    Book Showroom Package
+                </a>
+            </div>
+
+        </div>
+
+
+    </section>
 
     <!-- INTRO -->
     <section class="intro section">
@@ -181,7 +217,7 @@
                 </p>
 
                 <a href="#services" class="text-link">
-                    Explore the services <span>→</span>
+                    Explore the services
                 </a>
             </div>
 
@@ -199,50 +235,14 @@
             </div>
 
             <p>
-                The Showroom Package is our flagship service, valued at $419.
-                It is designed to bring your vehicle back to as close to brand
-                new as possible.
+                From an interior refresh to paint protection. Choose the care your vehicle needs, with direct online booking for every service.
             </p>
         </div>
 
-        <div class="service-feature reveal" id="showroom">
-
-            <div class="service-feature-image">
-                <div class="image-placeholder dark">
-                    <img loading="lazy" decoding="async" src="images/black-coupe.jpeg" alt="Black vehicle with a deep glossy finish after detailing">
-                    <img loading="lazy" decoding="async" class="feature-stamp" src="images/most-popular.png" alt="">
-                </div>
-
-                <div class="feature-tag">FLAGSHIP</div>
-            </div>
-
-            <div class="service-feature-content">
-                <div>
-                    <span class="service-kicker">THE FLAGSHIP DETAIL</span>
-                    <h3>Showroom<br><em>Package</em></h3>
-                </div>
-
-                <div class="service-price">
-                    <small>VALUED AT</small>
-                    <strong>$419</strong>
-                </div>
-
-                <p>
-                    Our flagship service is designed to bring your vehicle back
-                    to as close to brand new as possible.
-                </p>
-
-                <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services/3ERQLOR2FJU225FZSK3HXTOD" target="_blank" rel="noopener noreferrer" class="button button-light">
-                    Book Showroom Package <span>↗</span>
-                </a>
-            </div>
-
-        </div>
-
-
         <div class="service-list">
 
-            <article class="service-row reveal">
+            <article class="service-row service-photo reveal">
+                <img src="images/optimized/exterior-detail.webp" alt="Silver 4WD with a clean exterior finish" loading="lazy" decoding="async" width="1200" height="800">
                 <div class="service-name">
                     <h3>Full Exterior Detail</h3>
                     <p>Focused exterior care for a cleaner, sharper finish.</p>
@@ -251,10 +251,11 @@
                     <small>FROM</small>
                     <strong>$99</strong>
                 </div>
-                <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services/5NWSJYHGN25BPZDH3TYJ3RZP" target="_blank" rel="noopener noreferrer" aria-label="Book Full Exterior Detail">Book <span aria-hidden="true">↗</span></a>
+                <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services/5NWSJYHGN25BPZDH3TYJ3RZP" target="_blank" rel="noopener noreferrer" aria-label="Book Full Exterior Detail">Book </a>
             </article>
 
-            <article class="service-row reveal">
+            <article class="service-row service-photo reveal">
+                <img src="images/optimized/interior-detail.webp" alt="Detailed vehicle interior" loading="lazy" decoding="async" width="1200" height="800">
                 <div class="service-name">
                     <h3>Full Interior Detail</h3>
                     <p>For interiors that need a proper refresh.</p>
@@ -263,7 +264,7 @@
                     <small>FROM</small>
                     <strong>$140</strong>
                 </div>
-                <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services/QRHCEUZNEHRJYEJKGIQLNVP4" target="_blank" rel="noopener noreferrer" aria-label="Book Full Interior Detail">Book <span aria-hidden="true">↗</span></a>
+                <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services/QRHCEUZNEHRJYEJKGIQLNVP4" target="_blank" rel="noopener noreferrer" aria-label="Book Full Interior Detail">Book </a>
             </article>
 
             <article class="service-row reveal">
@@ -275,7 +276,7 @@
                     <small>FROM</small>
                     <strong>$375</strong>
                 </div>
-                <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services/UZTNVHE2IVPF6RAFAPEDXRQQ" target="_blank" rel="noopener noreferrer" aria-label="Book Presale Detail">Book <span aria-hidden="true">↗</span></a>
+                <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services/UZTNVHE2IVPF6RAFAPEDXRQQ" target="_blank" rel="noopener noreferrer" aria-label="Book Presale Detail">Book </a>
             </article>
 
             <article class="service-row reveal">
@@ -287,7 +288,7 @@
                     <small>FROM</small>
                     <strong>$750</strong>
                 </div>
-                <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services/4ZTKRYKTDI6QQLCDJFJASRHL" target="_blank" rel="noopener noreferrer" aria-label="Book Ceramic Coating">Book <span aria-hidden="true">↗</span></a>
+                <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services/4ZTKRYKTDI6QQLCDJFJASRHL" target="_blank" rel="noopener noreferrer" aria-label="Book Ceramic Coating">Book </a>
             </article>
 
         </div>
@@ -308,8 +309,7 @@
 
             <div class="ultra-title reveal">
                 <span>THE</span>
-                <h2>ULTRA</h2>
-                <em>VALET</em>
+                <h2>Ultra <em>Valet</em></h2>
             </div>
 
             <div class="ultra-details reveal">
@@ -326,7 +326,7 @@
                     </p>
 
                     <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services/PHLGCYRSJML54WTJJX42PKY3" target="_blank" rel="noopener noreferrer" class="button button-white">
-                        Book the Ultra Valet <span>↗</span>
+                        Book the Ultra Valet
                     </a>
                 </div>
 
@@ -336,52 +336,35 @@
 
         <div class="ultra-image">
             <div class="image-placeholder">
-                <img loading="lazy" decoding="async" src="images/premium-red.png" alt="Red Mercedes and detailed interior after professional vehicle detailing">
+                <img loading="lazy" decoding="async" src="images/optimized/premium-red.webp" alt="Red Mercedes and detailed interior after professional vehicle detailing">
             </div>
         </div>
 
     </section>
 
 
-    <!-- BEFORE AFTER -->
-    <section class="results section">
-
-        <div class="results-heading reveal">
-            <span class="section-number">THE RESULT</span>
-            <h2>Let the work<br><em>speak for itself.</em></h2>
-            <p>
-                Real before-and-after work from CG Mobile Detailing,
-                showing the difference proper detailing can make.
-            </p>
+    <section class="results section" id="results" aria-labelledby="results-title">
+        <div class="section-heading reveal">
+            <div><span class="section-number">THE WORK, UP CLOSE</span><h2 id="results-title">The difference<br><em>is in the detail.</em></h2></div>
+            <p>Actual CG detailing work. Explore a genuine interior before-and-after, then take a closer look at the exterior finishes.</p>
         </div>
-
-        <div class="results-gallery reveal">
-
-            <figure class="results-card results-card-large">
-                <img src="images/before-after-4wd.png"
-                     alt="4WD before and after exterior detailing"
-                     loading="lazy" decoding="async">
-                <figcaption>4WD EXTERIOR</figcaption>
+        <div class="results-layout">
+            <figure class="comparison reveal">
+                <div class="comparison-stage" style="--split:50%">
+                    <img class="comparison-after" src="images/optimized/interior-after.webp" width="800" height="900" alt="After detailing: cleaned driver's seat, floor mat and console" loading="lazy" decoding="async">
+                    <div class="comparison-before"><img src="images/optimized/interior-before.webp" width="800" height="900" alt="Before detailing: the same driver's seat, floor mat and console" loading="lazy" decoding="async"></div>
+                    <span class="comparison-label label-before">Before</span><span class="comparison-label label-after">After</span>
+                    <div class="comparison-divider" aria-hidden="true"><span>‹ ›</span></div>
+                </div>
+                <div class="comparison-controls" hidden><label for="interior-comparison">Explore the interior transformation</label><input id="interior-comparison" type="range" min="0" max="100" value="50" aria-label="Before and after interior comparison" aria-valuetext="50 percent of before photo visible"><p>Drag the slider, or use the arrow keys.</p></div>
+                <figcaption><strong>A fresh start, inside.</strong><span>The same vehicle, before and after detailing. Original photographs taken from slightly different angles.</span></figcaption>
             </figure>
-
-            <figure class="results-card">
-                <img src="images/before-after-exterior.png"
-                     alt="Exterior vehicle before and after detailing"
-                     loading="lazy" decoding="async">
-                <figcaption>EXTERIOR FINISH</figcaption>
-            </figure>
-
-            <figure class="results-card">
-                <img src="images/before-after-interior-1.png"
-                     alt="Vehicle interior before and after detailing"
-                     loading="lazy" decoding="async">
-                <figcaption>INTERIOR RESET</figcaption>
-            </figure>
-
+            <div class="results-gallery">
+                <figure class="results-card reveal"><img src="images/optimized/before-after-exterior.webp" alt="Black ute before and after exterior detailing" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>Exterior finish <span>View photos</span></figcaption></figure>
+                <figure class="results-card reveal"><img src="images/optimized/before-after-4wd.webp" alt="Grey 4WD during the wash and after exterior detailing" width="1920" height="1080" loading="lazy" decoding="async"><figcaption>From wash to finish <span>View photos</span></figcaption></figure>
+            </div>
         </div>
-
     </section>
-
 
     <!-- MOBILE OR DROP-OFF -->
     <section class="booking-methods section" id="ways-to-book">
@@ -392,16 +375,17 @@
         </div>
         <div class="booking-method-grid">
             <article class="booking-method reveal">
-                <span class="method-index">01 / MOBILE</span>
+                <span class="method-index">MOBILE DETAILING</span>
                 <h3>We come <em>to you.</em></h3>
                 <p>Have your vehicle detailed at home, at work or on your property across our Gippsland service area.</p>
-                <a href="#areas" class="text-link">View service areas <span>→</span></a>
+                <a href="#areas" class="text-link">View service areas </a>
             </article>
             <article class="booking-method booking-method-light reveal">
-                <span class="method-index">02 / DROP-OFF</span>
+                <span class="method-index">DROP-OFF IN SALE</span>
                 <h3>Drop it <em>to us.</em></h3>
-                <p>Prefer to leave your vehicle with us? Drop-off appointments are available in Sale. Pick-up and drop-off can also be arranged locally.</p>
-                <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services" target="_blank" rel="noopener noreferrer" class="text-link">Enquire or book <span>↗</span></a>
+                <p>Prefer to leave your vehicle with us? Drop-off appointments are available in Sale. Local vehicle pickup and drop-off can also be arranged. Call to confirm availability and arrangements before your appointment.</p>
+                <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services" target="_blank" rel="noopener noreferrer" class="text-link">Book a detail</a>
+                <a href="tel:0436288675" class="pickup-link">Arrange local pickup · 0436 288 675</a>
             </article>
         </div>
     </section>
@@ -447,7 +431,7 @@
             <div class="vertical-text">MOBILE / DETAILING / GIPPSLAND</div>
 
             <div class="image-placeholder">
-                <img loading="lazy" decoding="async" src="images/exterior-detail.jpeg" alt="Silver 4WD being professionally washed and detailed">
+                <img loading="lazy" decoding="async" src="images/optimized/exterior-detail.webp" alt="Silver 4WD being professionally washed and detailed">
             </div>
         </div>
 
@@ -472,12 +456,12 @@
         </div>
 
         <div class="vehicle-gallery reveal">
-            <figure><img loading="lazy" decoding="async" src="images/IMG_7573.jpg" alt="Vehicle detailing work by CG Mobile Detailing"></figure>
-            <figure><img loading="lazy" decoding="async" src="images/IMG_7574.jpg" alt="Vehicle detailing work by CG Mobile Detailing"></figure>
-            <figure><img loading="lazy" decoding="async" src="images/IMG_7576%202.jpg" alt="Vehicle detailing work by CG Mobile Detailing"></figure>
-            <figure><img loading="lazy" decoding="async" src="images/IMG_7578.jpg" alt="Vehicle detailing work by CG Mobile Detailing"></figure>
-            <figure><img loading="lazy" decoding="async" src="images/IMG_7580.jpg" alt="Vehicle detailing work by CG Mobile Detailing"></figure>
-            <figure><img loading="lazy" decoding="async" src="images/IMG_7581.jpg" alt="Vehicle detailing work by CG Mobile Detailing"></figure>
+            <figure><img loading="lazy" decoding="async" src="images/optimized/IMG_7573.webp" alt="Vehicle detailing work by CG Mobile Detailing"></figure>
+            <figure><img loading="lazy" decoding="async" src="images/optimized/IMG_7574.webp" alt="Vehicle detailing work by CG Mobile Detailing"></figure>
+            <figure><img loading="lazy" decoding="async" src="images/optimized/IMG_7576-2.webp" alt="Vehicle detailing work by CG Mobile Detailing"></figure>
+            <figure><img loading="lazy" decoding="async" src="images/optimized/IMG_7578.webp" alt="Vehicle detailing work by CG Mobile Detailing"></figure>
+            <figure><img loading="lazy" decoding="async" src="images/optimized/IMG_7580.webp" alt="Vehicle detailing work by CG Mobile Detailing"></figure>
+            <figure><img loading="lazy" decoding="async" src="images/optimized/IMG_7581.webp" alt="Vehicle detailing work by CG Mobile Detailing"></figure>
         </div>
 
     </section>
@@ -502,8 +486,8 @@
 
             <div class="process-item reveal">
                 <div>
-                    <h3>We Come To You</h3>
-                    <p>CG Mobile Detailing arrives at your home, workplace or property.</p>
+                    <h3>Choose your location</h3>
+                    <p>We come to you, or you drop your vehicle off in Sale. Arrange local pickup by phone.</p>
                 </div>
             </div>
 
@@ -548,18 +532,18 @@
         </div>
 
         <div class="areas-list">
-            <a href="car-detailing-sale.html">Sale<span>→</span></a>
-            <a href="car-detailing-maffra.html">Maffra<span>→</span></a>
-            <a href="car-detailing-stratford.html">Stratford<span>→</span></a>
-            <a href="car-detailing-rosedale.html">Rosedale<span>→</span></a>
-            <a href="car-detailing-traralgon.html">Traralgon<span>→</span></a>
-            <a href="car-detailing-morwell.html">Morwell<span>→</span></a>
-            <a href="car-detailing-moe.html">Moe<span>→</span></a>
-            <a href="car-detailing-warragul.html">Warragul<span>→</span></a>
-            <a href="car-detailing-churchill.html">Churchill<span>→</span></a>
-            <a href="car-detailing-bairnsdale.html">Bairnsdale<span>→</span></a>
-            <a href="car-detailing-lakes-entrance.html">Lakes Entrance<span>→</span></a>
-            <a href="car-detailing-paynesville.html">Paynesville<span>→</span></a>
+            <a href="car-detailing-sale.html">Sale</a>
+            <a href="car-detailing-maffra.html">Maffra</a>
+            <a href="car-detailing-stratford.html">Stratford</a>
+            <a href="car-detailing-rosedale.html">Rosedale</a>
+            <a href="car-detailing-traralgon.html">Traralgon</a>
+            <a href="car-detailing-morwell.html">Morwell</a>
+            <a href="car-detailing-moe.html">Moe</a>
+            <a href="car-detailing-warragul.html">Warragul</a>
+            <a href="car-detailing-churchill.html">Churchill</a>
+            <a href="car-detailing-bairnsdale.html">Bairnsdale</a>
+            <a href="car-detailing-lakes-entrance.html">Lakes Entrance</a>
+            <a href="car-detailing-paynesville.html">Paynesville</a>
         </div>
 
     </section>
@@ -641,15 +625,14 @@
             </h2>
 
             <p>
-                Choose your service, select a suitable time and let CG Mobile
-                Detailing come to you. Not sure which service fits? Call
+                Choose your service and a suitable time. Book mobile detailing or arrange a drop-off in Sale. Not sure which service fits? Call
                 0436 288 675 and we'll point you in the right direction.
             </p>
 
             <div class="booking-actions">
 
                 <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services" class="button button-white large" target="_blank" rel="noopener">
-                    Book Your Detail <span>↗</span>
+                    Book Your Detail
                 </a>
 
                 <a href="tel:0436288675" class="booking-phone">
@@ -672,7 +655,7 @@
 
         <div class="footer-brand">
             <div class="brand footer-logo">
-                <img src="images/logo%203.png" alt="CG Mobile Detailing logo" class="brand-logo">
+                <img src="images/logo%203.png" alt="CG Mobile Detailing logo" class="brand-logo" width="80" height="80">
                 <span class="brand-copy">
                     <strong>CG MOBILE</strong>
                     <small>DETAILING</small>
@@ -703,26 +686,22 @@
 
         <div class="footer-column">
             <span>BOOKING</span>
-            <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services" target="_blank" rel="noopener noreferrer" class="footer-book">Book Your Detail ↗</a>
+            <a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services" target="_blank" rel="noopener noreferrer" class="footer-book">Book Your Detail</a>
         </div>
 
     </div>
 
     <div class="footer-bottom">
-        <span>© 2025 CG Mobile Detailing</span>
+        <span>© 2026 CG Mobile Detailing</span>
         <span>FULLY INSURED · LOCALLY OPERATED</span>
     </div>
 
 </footer>
 
 
-<a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services" target="_blank" rel="noopener noreferrer" class="floating-book" aria-label="Book online">
-    <span>BOOK ONLINE</span>
-    <span>↗</span>
-</a>
+<div class="mobile-booking" aria-label="Quick booking"><a href="tel:0436288675" class="quick-call">Call CG</a><a href="https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services" target="_blank" rel="noopener noreferrer" class="quick-book">Book your detail</a></div>
 
-
-<script src="script.js"></script>
+<script src="home.js?v=20261212" defer></script>
 
 </body>
 </html>
