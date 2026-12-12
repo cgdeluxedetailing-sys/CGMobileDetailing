@@ -2799,3 +2799,34 @@ body::before {
  .booking-content h2 { font-size:clamp(48px,13vw,75px); }
 }
 @media (prefers-reduced-motion:reduce) { .hero-feature-image,.results-card img { transition:none; } }
+
+/* IMMERSIVE PROJECT LIGHTBOX */
+body.lightbox-open { overflow:hidden; }
+.results-gallery img,.vehicle-gallery img { cursor:zoom-in; }
+.gallery-lightbox {
+ position:fixed; inset:0; z-index:10020; display:flex; align-items:center; justify-content:center;
+ padding:clamp(18px,5vw,70px); background:rgba(5,7,8,.96); backdrop-filter:blur(18px);
+ opacity:0; visibility:hidden; transition:opacity .35s ease,visibility .35s ease;
+}
+.gallery-lightbox.open { opacity:1; visibility:visible; }
+.gallery-lightbox figure { width:min(1200px,100%); height:min(78vh,850px); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:18px; }
+.gallery-lightbox figure img { max-width:100%; max-height:calc(100% - 35px); width:auto; height:auto; object-fit:contain; box-shadow:0 30px 100px rgba(0,0,0,.45); }
+.gallery-lightbox figcaption { color:rgba(255,255,255,.7); font-size:9px; letter-spacing:.18em; text-align:center; }
+.gallery-lightbox button {
+ position:absolute; z-index:2; width:46px; height:46px; border:1px solid rgba(255,255,255,.25);
+ background:rgba(255,255,255,.06); color:white; cursor:pointer; font-size:22px;
+ transition:background .25s ease,border-color .25s ease;
+}
+.gallery-lightbox button:hover { background:rgba(203,185,143,.2); border-color:#cbb98f; }
+.lightbox-close { top:24px; right:24px; font-size:30px !important; }
+.lightbox-prev { left:24px; top:50%; }
+.lightbox-next { right:24px; top:50%; }
+.lightbox-count { position:absolute; bottom:24px; left:50%; transform:translateX(-50%); color:#cbb98f; font-size:9px; letter-spacing:.2em; }
+@media (max-width:700px) {
+ .gallery-lightbox { padding:16px; }
+ .gallery-lightbox figure { height:72vh; }
+ .lightbox-prev { left:10px; top:auto; bottom:18px; }
+ .lightbox-next { right:10px; top:auto; bottom:18px; }
+ .lightbox-close { top:12px; right:12px; }
+ .lightbox-count { bottom:34px; }
+}
