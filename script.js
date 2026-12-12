@@ -110,4 +110,66 @@ document.addEventListener("DOMContentLoaded", () => {
             history.replaceState(null, "", targetId);
         });
     });
+
+    // Full-screen project gallery
+    const galleryImages = [...document.querySelectorAll(".results-gallery img, .vehicle-gallery img")];
+    if (galleryImages.length) {
+        const lightbox = document.createElement("div");
+        lightbox.className = "gallery-lightbox";
+        lightbox.setAttribute("role", "dialog");
+        lightbox.setAttribute("aria-modal", "true");
+        lightbox.setAttribute("aria-label", "Detailing photo viewer");
+        lightbox.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close image">×</button><button class="lightbox-prev" type="button" aria-label="Previous image">←</button><figure><img alt=""><figcaption></figcaption></figure><button class="lightbox-next" type="button" aria-label="Next image">→</button><div class="lightbox-count"></div>';
+        document.body.appendChild(lightbox);
+        const lightboxImage = lightbox.querySelector("img");
+        const lightboxCaption = lightbox.querySelector("figcaption");
+        const lightboxCount = lightbox.querySelector(".lightbox-count");
+        const closeButton = lightbox.querySelector(".lightbox-close");
+        let activeImage = 0;
+        let lastFocused = null;
+        const showImage = index => {
+            activeImage = (index + galleryImages.length) % galleryImages.length;
+            const source = galleryImages[activeImage];
+            lightboxImage.src = source.currentSrc || source.src;
+            lightboxImage.alt = source.alt || "CG Mobile Detailing project";
+            lightboxCaption.textContent = source.alt || "CG Mobile Detailing";
+            lightboxCount.textContent = String(activeImage + 1).padStart(2, "0") + " / " + String(galleryImages.length).padStart(2, "0");
+        };
+        const closeLightbox = () => {
+            lightbox.classList.remove("open");
+            document.body.classList.remove("lightbox-open");
+            if (lastFocused) lastFocused.focus();
+        };
+        galleryImages.forEach((image, index) => {
+            image.setAttribute("tabindex", "0");
+            image.setAttribute("role", "button");
+            image.setAttribute("aria-label", "View larger image: " + (image.alt || "Detailing project"));
+            image.addEventListener("click", () => {
+                lastFocused = image;
+                showImage(index);
+                lightbox.classList.add("open");
+                document.body.classList.add("lightbox-open");
+                closeButton.focus();
+            });
+            image.addEventListener("keydown", event => {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    image.click();
+                }
+            });
+        });
+        closeButton.addEventListener("click", closeLightbox);
+        lightbox.querySelector(".lightbox-prev").addEventListener("click", () => showImage(activeImage - 1));
+        lightbox.querySelector(".lightbox-next").addEventListener("click", () => showImage(activeImage + 1));
+        lightbox.addEventListener("click", event => {
+            if (event.target === lightbox) closeLightbox();
+        });
+        document.addEventListener("keydown", event => {
+            if (!lightbox.classList.contains("open")) return;
+            if (event.key === "Escape") closeLightbox();
+            if (event.key === "ArrowLeft") showImage(activeImage - 1);
+            if (event.key === "ArrowRight") showImage(activeImage + 1);
+        });
+    }
+
 });
