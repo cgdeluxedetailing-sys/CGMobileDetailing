@@ -1611,3 +1611,290 @@ p {
 .showroom-inclusions li::marker {
     color: var(--gold);
 }
+
+/* Luxury editorial composition: photography, typography and open space. */
+.luxury-edition {
+    --ink: #080b0c;
+    --surface: #101617;
+    --paper: #eeeae3;
+    --gold: #b8a789;
+    --muted: #b3b8b4;
+    --editorial: 'Cormorant Garamond', Georgia, serif;
+}
+.luxury-edition em { font-family: var(--editorial); }
+.luxury-edition h2 {
+    font-family: var(--editorial);
+    font-weight: 400;
+    font-size: clamp(3.4rem, 6.2vw, 6.8rem);
+    line-height: .97;
+    letter-spacing: -.035em;
+}
+.luxury-edition .section { padding-top: clamp(88px, 10vw, 160px); padding-bottom: clamp(88px, 10vw, 160px); }
+.luxury-edition .section-number,
+.luxury-edition .eyebrow,
+.luxury-edition .method-index { font-size: .75rem; letter-spacing: .18em; }
+.luxury-edition .button,
+.luxury-edition .header-button { background: transparent; color: var(--paper); border-color: #d6c5a67a; font-weight: 500; min-height: 54px; }
+.luxury-edition .button:hover,
+.luxury-edition .header-button:hover { background: var(--paper); color: var(--ink); transform: none; }
+.luxury-edition .button-primary { background: var(--paper); color: var(--ink); min-width: 190px; }
+.luxury-edition .site-header { padding: 28px 5vw; }
+.luxury-edition .site-header.is-scrolled { padding: 12px 5vw; background: #080b0cf7; }
+.luxury-edition .desktop-nav { gap: 26px; }
+.luxury-edition .desktop-nav a { font-size: .875rem; }
+.luxury-edition .brand-copy strong { font-weight: 500; letter-spacing: .14em; }
+.luxury-edition .brand-copy small { font-size: .75rem; letter-spacing: .22em; margin-top: 3px; }
+.luxury-edition .menu-toggle { border-color: transparent; }
+.luxury-edition .hero-cinematic { padding: 184px 8vw 158px; min-height: max(850px,100svh); }
+.luxury-edition .hero-content { max-width: 1050px; }
+.luxury-edition .hero-content h1 {
+    font: 400 clamp(7rem, 13.8vw, 14rem)/.77 var(--editorial);
+    letter-spacing: -.055em;
+    text-transform: none;
+    margin: 34px 0 36px;
+}
+.luxury-edition .hero-content h1 em { font-weight: 400; color: var(--paper); letter-spacing: -.055em; }
+.luxury-edition .hero-intro { max-width: 390px; color: #d2d5d0; font-size: 1rem; }
+.luxury-edition .hero-topline { top: 130px; left: 8vw; right: 8vw; font-size: .75rem; color: #c0c6bf; letter-spacing: .17em; }
+.luxury-edition .hero-content .eyebrow { font-size: .75rem; letter-spacing: .17em; }
+.luxury-edition .hero-content .eyebrow span { width: 26px; }
+.luxury-edition .hero-backdrop { object-position: center 48%; filter: saturate(.66); }
+.luxury-edition .hero-backdrop-shade { background: linear-gradient(90deg,#060a0cf2 0%,#060a0cb8 38%,#060a0c25 85%),linear-gradient(0deg,#060a0ce6,transparent 42%,#060a0c55); }
+.luxury-edition .hero-actions { gap: 32px; margin-top: 36px; }
+.luxury-edition .hero-text-link { border-color: #b8a78970; }
+.luxury-edition .hero-side-note { position: absolute; right: 5vw; top: 46%; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.luxury-edition .hero-side-note span { font: 500 2.5rem/.8 var(--editorial); color: var(--paper); }
+.luxury-edition .hero-side-note i { width: 1px; height: 68px; background: #b8a78960; }
+.luxury-edition .hero-side-note small { writing-mode: vertical-rl; font-size: .75rem; letter-spacing: .22em; color: #d0d2ca; }
+.luxury-edition .hero-bottomline { left: 8vw; right: 8vw; bottom: 30px; border-color: #ffffff30; }
+.luxury-edition .hero-bottom-brand { display: none; }
+.luxury-edition .hero-bottom-offer { gap: 24px; }
+.luxury-edition .hero-bottom-offer strong { font: 400 2.6rem var(--editorial); }
+.luxury-edition .hero-bottom-offer>span { font-size: .75rem; letter-spacing: .14em; }
+.luxury-edition .hero-bottom-scroll { font-size: .75rem; }
+.luxury-edition .trust-strip { background: var(--ink); }
+.luxury-edition .trust-item { padding: 25px 12px; }
+.luxury-edition .trust-item+.trust-item { border-left: 0; }
+.luxury-edition .trust-item strong { font-size: .75rem; letter-spacing: .14em; color: #9ca69f; }
+/* Signature spread: a panoramic image, then a concise specification. */
+.luxury-edition .showroom-section { scroll-margin-top: 0; }
+.showroom-heading { display: flex; justify-content: space-between; gap: 48px; align-items: end; margin-bottom: 56px; }
+.signature-price { display: flex; flex-direction: column; align-items: flex-end; padding-bottom: 6px; }
+.signature-price>span { font-size: .75rem; letter-spacing: .12em; color: var(--gold); }
+.signature-price strong { font: 400 clamp(4.5rem,7vw,7.5rem)/1.15 var(--editorial); letter-spacing: -.06em; }
+.signature-price small { color: var(--muted); font-size: .875rem; }
+.luxury-edition .service-feature { display: block; border: 0; background: none; }
+.luxury-edition .service-feature-image { min-height: 0; height: auto; aspect-ratio: 2.05; }
+.luxury-edition .service-feature-image img { object-position: center 55%; }
+.luxury-edition .service-feature-image .image-placeholder { height: 100%; }
+.luxury-edition .feature-tag { font-size: .75rem; letter-spacing: .17em; left: 34px; top: 30px; }
+.luxury-edition .photo-caption { font: italic 400 clamp(1.8rem,3vw,3rem)/1 var(--editorial); left: 34px; bottom: 34px; }
+.luxury-edition .service-feature-content { padding: 42px 0 0; display: grid; grid-template-columns: 1.1fr .9fr 1fr; gap: 20px 5vw; align-items: start; }
+.luxury-edition .service-feature-content>p { grid-column: 1; grid-row: 1 / 3; font-size: 1rem; }
+.luxury-edition .showroom-inclusions { grid-column: 2; grid-row: 1 / 3; list-style: none; padding: 0; }
+.luxury-edition .showroom-inclusions li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.luxury-edition .showroom-inclusions li:first-child { padding-top: 0; }
+.luxury-edition .showroom-note { grid-column: 3; border: 0; padding: 0; font-size: .875rem; }
+.luxury-edition .showroom-note span+span { font-size: .875rem; }
+.luxury-edition .service-feature-content>.button { grid-column: 3; grid-row: 2; width: 100%; margin: 0; font-size: .875rem; }
+/* A single light spread provides a pause between the flagship and services. */
+.luxury-edition .intro { background: #e5e8e1; color: #17201b; }
+.luxury-edition .intro>.eyebrow { color: #5d654e; margin-bottom: 40px; }
+.luxury-edition .intro h2 { font-size: clamp(3.2rem,6.8vw,7.5rem); max-width: 1150px; }
+.luxury-edition .intro h2 em { color: #65735d; }
+.intro-foot { display: flex; justify-content: space-between; gap: 50px; align-items: end; border-top: 1px solid #17201b33; margin-top: 50px; padding-top: 30px; }
+.intro-foot p { max-width: 570px; color: #465249; }
+.intro-foot .text-link { border-color: #465249; white-space: nowrap; }
+.luxury-edition .services { background: var(--ink); }
+.luxury-edition .service-list { gap: 40px 5vw; }
+.luxury-edition .service-photo>img { aspect-ratio: 4/3; filter: saturate(.88); }
+.luxury-edition .service-name h3 { font-size: 1.4rem; letter-spacing: -.035em; }
+.luxury-edition .service-name p { font-size: 1rem; }
+.luxury-edition .service-cost strong { font: 400 2.4rem/1 var(--editorial); }
+.luxury-edition .service-row>a { border-width: 0 0 1px; border-color: #b8a78970; min-width: 60px; }
+.luxury-edition .service-row:hover>a { color: var(--gold); }
+.luxury-edition .ultra { padding-top: 0; border: 0; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 9vw; }
+.luxury-edition .ultra-content { padding: 40px 0; }
+.luxury-edition .ultra-title { margin: 30px 0; }
+.luxury-edition .ultra-title h2,.luxury-edition .ultra-title em { font-size: clamp(3.5rem,6.5vw,6.5rem); }
+.luxury-edition .ultra-title em { display: block; }
+.luxury-edition .ultra-image { overflow: hidden; }
+.luxury-edition .ultra-image img { aspect-ratio: 4/5; object-position: center 50%; }
+.luxury-edition .ultra-price strong { font: 400 2.6rem/1 var(--editorial); }
+.luxury-edition .results { background: #111819; }
+.luxury-edition .results-layout { gap: 7vw; }
+.luxury-edition .comparison figcaption strong { font: 400 2.25rem/1.1 var(--editorial); }
+.luxury-edition .comparison-controls label { font-size: .875rem; }
+.luxury-edition .comparison-controls p { font-size: .75rem; }
+.luxury-edition .results-card figcaption { font-size: .875rem; }
+.luxury-edition .booking-methods { background: var(--ink); }
+.luxury-edition .booking-methods-heading { max-width: none; display: grid; grid-template-columns: 1.2fr 1fr; gap: 0 9vw; align-items: end; }
+.luxury-edition .booking-methods-heading .section-number { grid-column: 1/-1; }
+.luxury-edition .booking-methods-heading p { margin-bottom: 8px; }
+.luxury-edition .booking-method-grid { gap: 9vw; }
+.luxury-edition .booking-method { border-color: #b8a78955; padding: 32px 0 0; }
+.luxury-edition .booking-method h3 { font: 400 clamp(2.7rem,4.2vw,4.5rem)/1 var(--editorial); letter-spacing: -.03em; }
+.luxury-edition .booking-method p { font-size: 1rem; }
+.luxury-edition .pickup-link { font-size: .875rem; }
+/* Selected work behaves like a photographic editorial, not a tile wall. */
+.luxury-edition .vehicles { padding-top: 20px; }
+.luxury-edition .vehicles-heading h2 { font-size: clamp(3.4rem,7.5vw,8rem); }
+.gallery-intro { max-width: 440px; margin: 30px 0 60px auto; }
+.luxury-edition .vehicle-gallery { grid-template-columns: repeat(12,minmax(0,1fr)); gap: 64px 5vw; align-items: start; }
+.luxury-edition .vehicle-gallery figure { aspect-ratio: auto; background: none; overflow: visible; min-width: 0; }
+.luxury-edition .vehicle-gallery figure:nth-child(1) { grid-column: 1/8; grid-row: 1; }
+.luxury-edition .vehicle-gallery figure:nth-child(2) { grid-column: 9/13; grid-row: 1; margin-top: 140px; }
+.luxury-edition .vehicle-gallery figure:nth-child(3) { grid-column: 1/4; }
+.luxury-edition .vehicle-gallery figure:nth-child(4) { grid-column: 4/7; }
+.luxury-edition .vehicle-gallery figure:nth-child(5) { grid-column: 7/10; }
+.luxury-edition .vehicle-gallery figure:nth-child(6) { grid-column: 10/13; }
+.luxury-edition .vehicle-gallery img { height: auto; aspect-ratio: 3/4; object-fit: cover; }
+.luxury-edition .vehicle-gallery figure:first-child img { aspect-ratio: 4/5; }
+.luxury-edition .vehicle-gallery figcaption { display: flex; padding: 15px 0; font-size: .75rem; color: var(--muted); border-bottom: 1px solid var(--line); }
+.luxury-edition .process { background: #121918; color: var(--paper); }
+.luxury-edition .process .section-number { color: var(--gold); }
+.luxury-edition .process em { color: var(--gold); }
+.luxury-edition .process-item { border-color: var(--line); }
+.luxury-edition .process-item h3 { font-size: 1.25rem; }
+.luxury-edition .process-item p { color: var(--muted); font-size: 1rem; }
+.luxury-edition .areas { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 6vw; align-items: center; }
+.luxury-edition .areas-intro h2 { font-size: clamp(3.3rem,5vw,5.5rem); }
+.luxury-edition .areas-map { height: 360px; margin: 0; filter: grayscale(1); }
+.luxury-edition .areas-list { grid-column: 1/-1; }
+.luxury-edition .areas-list a { font-size: 1rem; }
+.luxury-edition .faq { background: #121918; color: var(--paper); }
+.luxury-edition .faq .section-number { color: var(--gold); }
+.luxury-edition .faq em { color: var(--gold); }
+.luxury-edition .faq details { border-color: var(--line); }
+.luxury-edition .faq details p { color: var(--muted); }
+.luxury-edition .booking { min-height: 680px; display: flex; align-items: center; text-align: center; justify-content: center; }
+.luxury-edition .booking-background { background: linear-gradient(#080b0cc9,#080b0ce6),url('images/optimized/black-coupe.webp') center/cover; }
+.luxury-edition .booking-content { max-width: 1000px; }
+.luxury-edition .booking-content h2 { font-size: clamp(4rem,8vw,9rem); }
+.luxury-edition .booking-content>p { margin: 30px auto; max-width: 520px; }
+.luxury-edition .booking-actions { justify-content: center; gap: 40px; }
+.luxury-edition .booking-phone { text-align: left; }
+.luxury-edition .site-footer { padding-top: 70px; }
+.footer-signature { display: flex; align-items: baseline; gap: 5vw; margin-top: 64px; overflow: hidden; border-top: 1px solid var(--line); padding-top: 26px; font: 400 clamp(6rem,17vw,17rem)/.9 var(--editorial); letter-spacing: -.08em; color: #b8a789; }
+.footer-signature span { font: 400 clamp(1.5rem,5vw,5rem)/1 var(--editorial); letter-spacing: -.025em; color: #929a91; }
+.luxury-edition .footer-bottom { border: 0; margin-top: 24px; }
+.luxury-edition .mobile-menu a { font: 400 clamp(2.2rem,7vw,4.5rem)/1 var(--editorial); }
+.luxury-edition .mobile-menu .mobile-call { font: 400 1rem var(--body); }
+/* Movement is finite and remains entirely optional. */
+@media (prefers-reduced-motion:no-preference) {
+    .luxury-edition .service-feature-image img,
+    .luxury-edition .ultra-image img { transition: transform 1s var(--ease); }
+    .luxury-edition .service-feature-image:hover img,
+    .luxury-edition .ultra-image:hover img { transform: scale(1.025); }
+}
+@media (max-width:1150px) {
+    .luxury-edition .hero-side-note { display: none; }
+    .luxury-edition .service-feature-content { grid-template-columns: 1fr 1fr; }
+    .luxury-edition .service-feature-content>p { grid-column: 1; grid-row: 1; }
+    .luxury-edition .showroom-inclusions { grid-column: 2; grid-row: 1; }
+    .luxury-edition .showroom-note { grid-column: 1; grid-row: 2; padding-top: 14px; }
+    .luxury-edition .service-feature-content>.button { grid-column: 2; grid-row: 2; align-self: end; }
+}
+@media (max-width:800px) {
+    .luxury-edition .section { padding-top: 88px; padding-bottom: 88px; }
+    .luxury-edition .hero-content h1 { font-size: clamp(6rem,17vw,9rem); }
+    .luxury-edition .hero-cinematic { padding-left: 7vw; padding-right: 7vw; }
+    .showroom-heading { gap: 30px; }
+    .signature-price>span { max-width: 160px; text-align: right; }
+    .signature-price small { max-width: 150px; text-align: right; }
+    .luxury-edition .service-feature-image { aspect-ratio: 1.6; }
+    .intro-foot { align-items: start; flex-direction: column; gap: 22px; }
+    .luxury-edition .ultra { grid-template-columns: 1fr 1fr; gap: 6vw; padding-top: 0; }
+    .luxury-edition .ultra-image { order: 0; }
+    .luxury-edition .ultra-image img { aspect-ratio: 3/5; }
+    .luxury-edition .results-layout { gap: 32px; }
+    .luxury-edition .booking-methods-heading { gap: 24px; }
+    .luxury-edition .vehicle-gallery { gap: 36px 24px; }
+    .luxury-edition .vehicle-gallery figure:nth-child(2) { grid-column: 8/13; margin-top: 80px; }
+    .luxury-edition .vehicle-gallery figure:nth-child(n+3) { grid-column: span 6; }
+    .luxury-edition .areas { grid-template-columns: 1fr; gap: 28px; }
+    .luxury-edition .areas-intro>p { margin-bottom: 0; }
+    .luxury-edition .booking-content h2 { font-size: 5rem; }
+}
+@media (max-width:600px) {
+    .luxury-edition .site-header { padding: 18px 22px; }
+    .luxury-edition .site-header.is-scrolled { padding: 10px 22px; }
+    .luxury-edition h2 { font-size: clamp(3rem,12vw,4.2rem); }
+    .luxury-edition .section { padding: 74px 22px; }
+    .luxury-edition .hero-cinematic { min-height: max(800px,100svh); padding: 164px 22px 180px; }
+    .luxury-edition .hero-topline { top: 110px; left: 22px; right: 22px; font-size: .75rem; }
+    .luxury-edition .hero-content h1 { font-size: clamp(5.25rem,23vw,8rem); line-height: .79; margin: 30px 0; }
+    .luxury-edition .hero-content .eyebrow { font-size: .75rem; letter-spacing: .1em; gap: 10px; }
+    .luxury-edition .hero-content .eyebrow span { width: 20px; }
+    .luxury-edition .hero-intro { max-width: 340px; }
+    .luxury-edition .hero-actions { gap: 10px; margin-top: 28px; }
+    .luxury-edition .hero-actions .button { width: auto; min-width: 195px; }
+    .luxury-edition .hero-text-link { font-size: .875rem; }
+    .luxury-edition .hero-bottomline { left: 22px; right: 22px; bottom: 90px; }
+    .luxury-edition .hero-bottom-offer>span { font-size: .75rem; }
+    .luxury-edition .hero-bottom-offer strong { font-size: 2.5rem; }
+    .luxury-edition .trust-item { padding: 19px 8px; }
+    .luxury-edition .trust-item strong { font-size: .75rem; letter-spacing: .1em; }
+    .showroom-heading { display: block; margin-bottom: 30px; }
+    .luxury-edition .showroom-heading h2 { font-size: clamp(3.5rem,14vw,5rem); }
+    .signature-price { display: grid; grid-template-columns: auto 1fr; gap: 0 20px; align-items: center; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+    .signature-price strong { grid-column: 1; grid-row: 1/3; font-size: 4rem; }
+    .signature-price>span { grid-column: 2; grid-row: 1; max-width: none; text-align: left; font-size: .75rem; }
+    .signature-price small { grid-column: 2; grid-row: 2; max-width: none; text-align: left; font-size: .875rem; }
+    .luxury-edition .service-feature-image { aspect-ratio: 4/5; margin: 0 -22px; }
+    .luxury-edition .service-feature-image img { object-position: 45% center; }
+    .luxury-edition .feature-tag { left: 22px; right: 22px; top: 24px; font-size: .75rem; }
+    .luxury-edition .photo-caption { left: 22px; bottom: 28px; font-size: 2.25rem; }
+    .luxury-edition .service-feature-content { display: flex; padding-top: 32px; gap: 26px; align-items: stretch; }
+    .luxury-edition .showroom-note { padding-top: 0; }
+    .luxury-edition .showroom-inclusions { font-size: .875rem; }
+    .luxury-edition .service-feature-content>.button { align-self: stretch; }
+    .luxury-edition .intro h2 { font-size: clamp(2.8rem,11vw,4rem); }
+    .luxury-edition .intro>.eyebrow { margin-bottom: 28px; }
+    .intro-foot { margin-top: 32px; padding-top: 26px; gap: 18px; }
+    .luxury-edition .service-list { gap: 28px; }
+    .luxury-edition .ultra { padding-top: 0; grid-template-columns: 1fr; gap: 30px; }
+    .luxury-edition .ultra-content { padding: 0; }
+    .luxury-edition .ultra-image { order: -1; margin: 0 -22px; }
+    .luxury-edition .ultra-image img { aspect-ratio: 1; object-position: center 48%; }
+    .luxury-edition .ultra-title h2,.luxury-edition .ultra-title em { font-size: 4rem; }
+    .luxury-edition .ultra-title em { display: inline; }
+    .luxury-edition .results-layout { gap: 40px; }
+    .luxury-edition .booking-methods-heading { display: block; }
+    .luxury-edition .booking-methods-heading p { margin-top: 26px; }
+    .luxury-edition .booking-method-grid { gap: 38px; }
+    .luxury-edition .booking-method h3 { font-size: 3rem; }
+    .luxury-edition .vehicles { padding-top: 0; }
+    .luxury-edition .vehicles-heading h2 { font-size: 4rem; }
+    .gallery-intro { margin: 24px 0 36px; }
+    .luxury-edition .vehicle-gallery { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+    .luxury-edition .vehicle-gallery figure:nth-child(1) { grid-column: 1/-1; }
+    .luxury-edition .vehicle-gallery figure:nth-child(2) { grid-column: 1; grid-row: auto; margin: 0; }
+    .luxury-edition .vehicle-gallery figure:nth-child(n+3) { grid-column: auto; }
+    .luxury-edition .vehicle-gallery figure:last-child { grid-column: 1/-1; max-width: 62%; margin-left: auto; }
+    .luxury-edition .vehicle-gallery figcaption { font-size: .75rem; }
+    .luxury-edition .areas-intro h2 { font-size: 3.2rem; }
+    .luxury-edition .areas-map { height: 280px; }
+    .luxury-edition .booking { min-height: 620px; }
+    .luxury-edition .booking-content h2 { font-size: clamp(3.3rem,13vw,5rem); }
+    .luxury-edition .booking-actions { gap: 28px; }
+    .luxury-edition .booking-phone { text-align: center; }
+    .footer-signature { margin-top: 42px; gap: 24px; font-size: 7rem; }
+    .footer-signature span { font-size: 1.75rem; max-width: 110px; }
+    .luxury-edition .mobile-booking { gap: 10px; padding-top: 10px; background: #080b0cf5; }
+}
+@media (max-width:360px) {
+    .luxury-edition .hero-content h1 { font-size: 5rem; }
+    .luxury-edition .hero-content .eyebrow { font-size: .75rem; }
+    .luxury-edition .hero-cinematic { min-height: 820px; }
+    .luxury-edition .hero-bottomline { bottom: 90px; }
+    .luxury-edition .service-feature-content { padding-left: 0; padding-right: 0; }
+    .signature-price small { font-size: .75rem; }
+    .luxury-edition .showroom-heading h2 { font-size: 3.3rem; }
+}
+
+.comparison[data-enhanced] .comparison-stage {
+    touch-action: pan-y;
+    cursor: ew-resize;
+    user-select: none;
+}

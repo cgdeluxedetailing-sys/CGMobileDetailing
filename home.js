@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     menuButton.addEventListener('click', () => setMenu(menu.hidden, true));
     menu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false, true)));
+    header.querySelector('.brand').addEventListener('click', () => setMenu(false));
     const trapFocus = (event, elements) => {
         if (event.key !== 'Tab') return;
         const first = elements[0], last = elements[elements.length - 1];
@@ -74,6 +75,34 @@ document.addEventListener('DOMContentLoaded', () => {
         range.addEventListener('input', updateComparison);
         window.addEventListener('pageshow', updateComparison);
         updateComparison();
+        // Horizontal dragging enhances the photo itself; the native range remains
+        // the keyboard and assistive-technology control. Vertical touch scrolling is retained.
+        const stage = comparison.querySelector('.comparison-stage');
+        stage.querySelectorAll('img').forEach(image => { image.draggable = false; });
+        let pointerId = null;
+        const moveComparison = event => {
+            const rect = stage.getBoundingClientRect();
+            if (!rect.width) return;
+            range.value = String(Math.round(Math.max(0, Math.min(100, (event.clientX - rect.left) / rect.width * 100))));
+            updateComparison();
+        };
+        stage.addEventListener('pointerdown', event => {
+            if (!event.isPrimary || event.button !== 0) return;
+            pointerId = event.pointerId;
+            stage.setPointerCapture(pointerId);
+            moveComparison(event);
+        });
+        stage.addEventListener('pointermove', event => {
+            if (event.pointerId === pointerId) moveComparison(event);
+        });
+        const endComparison = event => {
+            if (event.pointerId !== pointerId) return;
+            if (stage.hasPointerCapture(pointerId)) stage.releasePointerCapture(pointerId);
+            pointerId = null;
+        };
+        stage.addEventListener('pointerup', endComparison);
+        stage.addEventListener('pointercancel', endComparison);
+        stage.addEventListener('lostpointercapture', () => { pointerId = null; });
     }
 
     // Keep FAQ behavior and all existing gallery photos, with modal focus handling.
