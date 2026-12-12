@@ -1,24 +1,24 @@
 # CG website maintenance
 
-This is a static website. The existing Cloudflare Workers build publishes `main` to https://www.cgmobiledetailing.com/. Keep the existing domain and deployment settings. GitHub Pages also has a deployment; it is not the canonical website.
+This is a static website. The existing GitHub Pages deployment and Cloudflare Workers build run from `main`. The public, canonical website is https://www.cgmobiledetailing.com/. Keep the existing domain and deployment settings. Check both build results and the actual public website after publishing; a successful build alone does not prove the public version changed.
 
 ## Before publishing
 
-Run `python3 scripts/check_site.py`, `node --check home.js` and `node --check script.js`. Preview the home page, Sale, a long town name, and service-areas.html at 360, 768 and 1440 pixels. Check the menu, service finder, phone links, photo viewer, comparison slider and reduced-motion/no-JavaScript fallbacks. The Website integrity Action repeats the static checks on pushes and pull requests. It reports problems; it is not an enforced Cloudflare deployment gate. Prefer a reviewed pull request with passing checks for later releases.
+Run `python3 scripts/check_site.py`, `node --check home.js` and `node --check script.js`. Preview the home page, Sale, a long town name, and service-areas.html at 360, 768 and 1440 pixels. Check the menu, all twelve mobile/drop-off service-finder combinations plus the advice option, phone links, photo viewer, comparison slider and reduced-motion/no-JavaScript fallbacks. The Website integrity Action repeats the static checks on pushes and pull requests. It reports problems; it is not an enforced Cloudflare deployment gate. Prefer a reviewed pull request with passing checks for later releases.
 
 ## Business details and booking
 
 - Public domain: https://www.cgmobiledetailing.com/
 - Phone: 0436 288 675; email: help@cgmobiledetailing.com
 - Booking root: https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services
-- Showroom: 3ERQLOR2FJU225FZSK3HXTOD; website price $419
-- Full Exterior: 5NWSJYHGN25BPZDH3TYJ3RZP; from $99
-- Full Interior: QRHCEUZNEHRJYEJKGIQLNVP4; from $140
-- Presale: UZTNVHE2IVPF6RAFAPEDXRQQ; from $375
-- Ceramic: 4ZTKRYKTDI6QQLCDJFJASRHL; from $750
-- Ultra Valet: PHLGCYRSJML54WTJJX42PKY3; from $250
+- Showroom: 3ERQLOR2FJU225FZSK3HXTOD; mobile price $427; drop-off $405
+- Full Exterior: 5NWSJYHGN25BPZDH3TYJ3RZP; from $135
+- Full Interior: QRHCEUZNEHRJYEJKGIQLNVP4; from $185
+- Presale: UZTNVHE2IVPF6RAFAPEDXRQQ; from $377
+- Ceramic: 4ZTKRYKTDI6QQLCDJFJASRHL; from $997
+- Ultra Valet: PHLGCYRSJML54WTJJX42PKY3; from $290
 
-When changing prices, update the page copy and the finder in home.js together, then verify the matching Square service. Square currently showed Showroom at $417 during the December 2026 review; the owner-requested website price is $419. Reconcile this in Square before advertising a single consistent price. Square also describes mobile service; drop-off in Sale and local pickup require a phone arrangement. Website buttons do not configure Square services or prove a completed booking. No test bookings or messages were sent.
+When changing prices, update the page copy and the finder in home.js together, then verify the matching Square service. The final live Square check on 12 December 2026 showed mobile Showroom at $427 and drop-off Showroom at $405; the owner confirmed matching the website to these current Square prices. Square now has separate mobile and drop-off service categories. Some drop-off descriptions still say “No drop-offs”, so the owner should reconcile that copy; local pickup requires a phone arrangement. Website buttons do not configure Square services or prove a completed booking. No test bookings or messages were sent.
 
 The service finder is optional client-side guidance. It does not collect or store customer information. Existing direct booking links remain available without JavaScript. No analytics vendor or tracking account has been added. To measure actual conversion, use consent-appropriate analytics and Square appointment reporting with real account access; outbound clicks alone are not confirmed bookings.
 
@@ -37,3 +37,18 @@ Maintain keyboard focus, descriptive controls, safe-area mobile booking buttons 
 ## Release and recovery
 
 After publishing, wait for the Cloudflare build, then reload the public site and check the changed copy, versioned assets and actual Square destinations. Restore a prior known-good commit through a normal revert if necessary; do not rewrite main or change DNS. DNS, Square, Search Console and business-profile settings are outside the repository.
+
+## Final Square catalogue check (12 December 2026)
+
+| Service | Mobile | Drop-off |
+| --- | ---: | ---: |
+| Exterior Valet | $135 | $125 |
+| Interior Valet | $185 | $165 |
+| Ultra Valet | $290 | $250 |
+| Pre-Sale | $377 | $360 |
+| Showroom | $427 | $405 |
+| Ceramic | $997 | $950 |
+
+The website’s non-Showroom mobile prices have been aligned with this catalogue. The owner approved replacing the original $419 Showroom offer with Square’s current $427 mobile / $405 drop-off pricing. The service finder now offers both booking modes with their matching service IDs. The Square catalogue also links to /refund-policy, which returned a GitHub Pages 404 during the final live check and is absent from this repository. Do not invent contractual refund terms; restore the owner-approved policy and its actual route when provided.
+
+Drop-off service IDs: Showroom FMLHV2O46EMBER3SK67M37LQ; Interior RC52Q2DLTCJC5NB26PZ7ZVR2; Exterior PRH7KV7B2VV4CBZBUTLLUHWA; Pre-Sale 7IKD3WJAVJNXZADISY3WE324; Ceramic 4JY6SPUSU5FDPBHZOVYCCFDD; Ultra RRJXLCBTDQ4NAVPMI57MANOZ.

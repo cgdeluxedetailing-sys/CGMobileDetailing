@@ -9,7 +9,7 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = 'https://www.cgmobiledetailing.com/'
 BOOK = 'https://book.squareup.com/appointments/6gp7r1n2oogeyd/location/LA8QSYT1S3P4X/services'
-SERVICE_IDS = {'3ERQLOR2FJU225FZSK3HXTOD', '5NWSJYHGN25BPZDH3TYJ3RZP', 'QRHCEUZNEHRJYEJKGIQLNVP4', 'UZTNVHE2IVPF6RAFAPEDXRQQ', '4ZTKRYKTDI6QQLCDJFJASRHL', 'PHLGCYRSJML54WTJJX42PKY3'}
+SERVICE_IDS = {'3ERQLOR2FJU225FZSK3HXTOD', '5NWSJYHGN25BPZDH3TYJ3RZP', 'QRHCEUZNEHRJYEJKGIQLNVP4', 'UZTNVHE2IVPF6RAFAPEDXRQQ', '4ZTKRYKTDI6QQLCDJFJASRHL', 'PHLGCYRSJML54WTJJX42PKY3', 'FMLHV2O46EMBER3SK67M37LQ', 'RC52Q2DLTCJC5NB26PZ7ZVR2', 'PRH7KV7B2VV4CBZBUTLLUHWA', '7IKD3WJAVJNXZADISY3WE324', '4JY6SPUSU5FDPBHZOVYCCFDD', 'RRJXLCBTDQ4NAVPMI57MANOZ'}
 class Page(HTMLParser):
     def __init__(self, text):
         super().__init__(); self.ids=[]; self.links=[]; self.assets=[]; self.canon=[]; self.descriptions=[]; self.og=[]; self.h1=0; self.title=''; self.schemas=[]; self.active=None; self.buffer=''; self.feed(text)
@@ -46,6 +46,7 @@ for name,p in pages.items():
     require(p.og==[expected],f'{name}: social URL mismatch')
     require(len(p.ids)==len(set(p.ids)),f'{name}: duplicate IDs')
     require('cgdeluxedetailing-sys.github.io' not in text,f'{name}: old domain')
+    require('$419' not in text, f'{name}: retired Showroom price')
     require('cg-mobile-detailing.square.site' not in text,f'{name}: obsolete booking URL')
     require('"AutoDetailing"' not in text,f'{name}: invalid business schema type')
     require('tel:0436288675' in p.links,f'{name}: missing direct call')

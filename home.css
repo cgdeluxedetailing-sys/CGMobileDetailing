@@ -1922,3 +1922,7 @@ p {
 .luxury-edition .finder-intro h3 em { color: #68604b; }
 .luxury-edition .finder-choice .button.button-primary { background: #263228; color: #f5f3ec; border: 1px solid #263228; }
 .luxury-edition .finder-choice .button.button-primary:hover { background: #3c4a37; border-color: #3c4a37; }
+
+.finder-choice .finder-location-label { margin-top: 22px; }
+.luxury-edition .showroom-dropoff { display: block; width: fit-content; margin-top: 18px; color: #dedbcf; text-decoration: underline; text-underline-offset: 5px; font-size: 14px; padding: 10px 0; }
+.luxury-edition .showroom-dropoff:hover { color: #fff; }
