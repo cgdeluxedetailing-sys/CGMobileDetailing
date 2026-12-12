@@ -1,9 +1,7 @@
 name: Import CG Mobile Detailing Images
 
 on:
-  push:
-    paths-ignore:
-      - "images/**"
+  workflow_dispatch:
 
 permissions:
   contents: write

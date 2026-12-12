@@ -2739,7 +2739,7 @@ body::before {
 .faq-list details p { color:#666; }
 .booking { min-height:690px; display:flex; align-items:center; background:#0b0d0e; }
 .booking-background {
- background:linear-gradient(90deg,rgba(5,7,8,.97),rgba(5,7,8,.55)),url("images/hero.jpeg") center 48% / cover no-repeat;
+ background:linear-gradient(90deg,rgba(5,7,8,.97),rgba(5,7,8,.55)),url("images/optimized/hero.webp") center 48% / cover no-repeat;
  opacity:.95;
 }
 .booking-content { max-width:1000px; }
@@ -3023,3 +3023,42 @@ body { background:var(--cg-ink); }
 @media (prefers-reduced-motion:reduce) {
     .hero-cinematic .hero-backdrop,.hero-cinematic .hero-content { animation:none; }
 }
+
+/* Crawl-entry pages share the main site's usable, fast booking path. */
+.page-loader { display: none !important; }
+.reveal, .reveal[data-reveal] { opacity: 1; transform: none; visibility: visible; }
+.skip-link { position: fixed; top: 8px; left: 16px; z-index: 10000; padding: 14px 20px; color: #111; background: #fff; transform: translateY(-160%); }
+.skip-link:focus { transform: translateY(0); }
+.location-breadcrumb { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; line-height: 1.8; margin-bottom: 22px; color: #c8c9c3; }
+.location-breadcrumb a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.local-booking-help { background: #e9e4da; color: #202724; }
+.local-booking-help p { max-width: 720px; color: #50564e; line-height: 1.8; margin: 22px 0; }
+.local-booking-help > div { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.local-booking-help .text-link { color: #202724; }
+.local-booking-help .section-number { color: #62553b; }
+.mobile-booking { display: none; }
+:focus-visible { outline: 2px solid #a8bf94; outline-offset: 5px; }
+@media (max-width: 700px) {
+ body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+ .floating-book { display: none !important; }
+ .mobile-booking { position: fixed; z-index: 100; bottom: 0; left: 0; right: 0; display: grid; grid-template-columns: 1fr 1.7fr; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: #111614; border-top: 1px solid #41473b; }
+ .mobile-booking a { display: grid; place-items: center; min-height: 46px; color: #e9e4da; border: 1px solid #626a59; font-size: 13px; font-weight: 600; }
+ .mobile-booking a:last-child { background: #bdc9ae; color: #1b2419; border-color: #bdc9ae; }
+ .menu-open .mobile-booking, .lightbox-open .mobile-booking { visibility: hidden; }
+ .local-booking-help h2 { font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ html { scroll-behavior: auto !important; }
+ *, *::before, *::after { animation: none !important; transition: none !important; }
+ .hero-backdrop { transform: none !important; }
+ .reveal, .reveal[data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+/* Shared typography brings search landing pages into the CG collection. */
+.hero h1 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 400; line-height: 1.02; letter-spacing: -.035em; }
+.hero h1 em { font-family: inherit; font-weight: 400; color: #c5bda3; }
+.section h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; letter-spacing: -.025em; }
+.location-breadcrumb { letter-spacing: .01em; }
+@media (max-width: 700px) { .hero h1 { font-size: clamp(48px,13.6vw,74px); } }
+
+.mobile-menu { transition: opacity .3s ease; }

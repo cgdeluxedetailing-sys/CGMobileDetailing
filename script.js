@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const loader = document.querySelector(".page-loader");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduceMotion = motion.matches;
+    motion.addEventListener("change", e => { reduceMotion = e.matches; if (e.matches) document.querySelectorAll(".hero-backdrop").forEach(el => el.style.transform = "none"); });
     const menuButton = document.querySelector(".menu-toggle");
     const mobileMenu = document.querySelector(".mobile-menu");
     const mobileLinks = document.querySelectorAll(".mobile-menu a");
@@ -8,16 +9,15 @@ document.addEventListener("DOMContentLoaded", () => {
     const revealElements = document.querySelectorAll(".reveal");
     const heroImage = document.querySelector(".hero-backdrop");
 
-    // Cinematic loader
-    window.addEventListener("load", () => {
-        if (!loader) return;
-        window.setTimeout(() => loader.classList.add("hidden"), reduceMotion ? 0 : 850);
-    });
 
+
+    const menuBackground = [...document.querySelectorAll('main, footer, .mobile-booking, .floating-book')];
+    const setBackgroundInert = open => menuBackground.forEach(el => { el.inert = open; });
     // Accessible mobile navigation
     const closeMobileMenu = () => {
         if (!mobileMenu) return;
         mobileMenu.classList.remove("open");
+        setBackgroundInert(false);
         document.body.classList.remove("menu-open");
         if (menuButton) {
             menuButton.setAttribute("aria-expanded", "false");
@@ -28,6 +28,8 @@ document.addEventListener("DOMContentLoaded", () => {
         menuButton.addEventListener("click", () => {
             const isOpen = mobileMenu.classList.toggle("open");
             document.body.classList.toggle("menu-open", isOpen);
+            setBackgroundInert(isOpen);
+            if (isOpen) requestAnimationFrame(() => { if (mobileMenu.classList.contains("open")) mobileMenu.querySelector("a")?.focus(); });
             menuButton.setAttribute("aria-expanded", String(isOpen));
             menuButton.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
         });
@@ -36,12 +38,18 @@ document.addEventListener("DOMContentLoaded", () => {
             if (window.innerWidth > 1000) closeMobileMenu();
         });
         document.addEventListener("keydown", event => {
-            if (event.key === "Escape") closeMobileMenu();
+            if (!mobileMenu.classList.contains("open")) return;
+            if (event.key === "Escape") { closeMobileMenu(); menuButton.focus(); }
+            if (event.key === "Tab") {
+                const items = [menuButton, ...mobileLinks];
+                if (event.shiftKey && document.activeElement === items[0]) { event.preventDefault(); items.at(-1).focus(); }
+                else if (!event.shiftKey && document.activeElement === items.at(-1)) { event.preventDefault(); items[0].focus(); }
+            }
         });
     }
 
     // Scroll-triggered reveals with gentle stagger for grouped content
-    if ("IntersectionObserver" in window) {
+    if (!reduceMotion && "IntersectionObserver" in window) {
         const revealObserver = new IntersectionObserver(entries => {
             entries.forEach(entry => {
                 if (!entry.isIntersecting) return;

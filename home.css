@@ -1898,3 +1898,27 @@ p {
     cursor: ew-resize;
     user-select: none;
 }
+
+/* Service guidance: a quiet, editorial decision point within the collection. */
+#find-your-detail { scroll-margin-top: 110px; }
+.detail-finder[hidden] { display: none; }
+.detail-finder { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(32px,6vw,100px); padding: clamp(28px,5vw,64px); margin-bottom: 54px; background: #e9e4da; color: #202724; border-top: 2px solid #a4875b; }
+.luxury-edition .finder-intro .section-number { color: #5f563f; }
+.finder-intro h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(42px,4.2vw,66px); font-weight: 400; line-height: .96; margin: 22px 0; letter-spacing: -.035em; }
+.finder-intro p, .finder-result p { color: #50564e; font-size: 15px; line-height: 1.7; max-width: 34em; }
+.finder-choice label { display: block; margin-bottom: 12px; font-weight: 600; font-size: 14px; }
+.finder-choice select { appearance: auto; width: 100%; min-height: 52px; padding: 14px 12px; background: #f6f3ed; color: #202724; border: 1px solid #98998a; border-radius: 0; font: inherit; font-size: 16px; }
+.finder-choice select:focus-visible { outline: 2px solid #475b3b; outline-offset: 4px; }
+.finder-result { min-height: 200px; padding: 24px 0 16px; }
+.finder-label { font-size: 10px; letter-spacing: .17em; color: #63593e; }
+.finder-result h4 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(30px,3vw,40px); line-height: 1.1; font-weight: 500; margin: 7px 0 10px; }
+.finder-result .finder-price { color: #202724; font-weight: 600; margin-top: 8px; font-size: 20px; }
+.finder-choice .button { min-height: 52px; width: 100%; justify-content: center; }
+.finder-fine { font-size: 12px; line-height: 1.7; color: #53594f; margin: 16px 0 0; }
+.finder-fine a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.finder-fallback { margin-bottom: 28px; }
+@media (max-width: 700px) { .detail-finder { grid-template-columns: 1fr; gap: 24px; padding: 28px 22px; margin-bottom: 32px; } .finder-intro h3 { margin: 18px 0; } .finder-result { min-height: 210px; } #find-your-detail { scroll-margin-top: 88px; } }
+
+.luxury-edition .finder-intro h3 em { color: #68604b; }
+.luxury-edition .finder-choice .button.button-primary { background: #263228; color: #f5f3ec; border: 1px solid #263228; }
+.luxury-edition .finder-choice .button.button-primary:hover { background: #3c4a37; border-color: #3c4a37; }
