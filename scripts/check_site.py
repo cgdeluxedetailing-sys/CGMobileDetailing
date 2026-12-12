@@ -4,6 +4,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, unquote
 import json
+import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,7 +47,7 @@ for name,p in pages.items():
     require(p.og==[expected],f'{name}: social URL mismatch')
     require(len(p.ids)==len(set(p.ids)),f'{name}: duplicate IDs')
     require('cgdeluxedetailing-sys.github.io' not in text,f'{name}: old domain')
-    require('$419' not in text, f'{name}: retired Showroom price')
+    require('$419' not in text and '>419<' not in text, f'{name}: retired Showroom price')
     require('cg-mobile-detailing.square.site' not in text,f'{name}: obsolete booking URL')
     require('"AutoDetailing"' not in text,f'{name}: invalid business schema type')
     require('tel:0436288675' in p.links,f'{name}: missing direct call')
@@ -79,3 +80,29 @@ require(len({p.title for p in pages.values()})==len(pages),'Duplicate page title
 if errors:
     print('\n'.join(errors));raise SystemExit(f'FAILED: {len(errors)} problems')
 print(f'PASS: {len(pages)} pages; canonical/social URLs, unique titles, schemas, local assets and anchors, phone/booking routes, sitemap and robots.')
+
+# Legacy landing paths must lead to real destinations, and never enter the sitemap.
+redirect_map=ROOT/'scripts/legacy-redirects.json'
+if redirect_map.exists():
+    redirects=json.loads(redirect_map.read_text())
+    for route,target in redirects.items():
+        require(re.fullmatch(r'[a-z0-9-]+',route) is not None,f'Invalid legacy path: {route}')
+        if target.startswith('/'):
+            u=urlsplit(target); destination=ROOT/(u.path.lstrip('/') or 'index.html')
+            require(destination.is_file(),f'{route}: missing redirect destination {target}')
+            if u.fragment and destination.name in pages:
+                require(u.fragment in pages[destination.name].ids,f'{route}: missing redirect anchor {target}')
+            absolute=ORIGIN.rstrip('/')+target
+        else:
+            absolute=target
+            require(target==BOOK,f'{route}: unapproved external redirect')
+        fallback=ROOT/route/'index.html'
+        require(fallback.exists(),f'{route}: missing static fallback')
+        if fallback.exists():
+            content=fallback.read_text()
+            require('content="0;url='+absolute+'"' in content,f'{route}: fallback target mismatch')
+        require(ORIGIN+route+'/' not in urls,f'{route}: redirect must not be in sitemap')
+        require('/'+route+' '+absolute+' 301' in (ROOT/'_redirects').read_text(),f'{route}: missing exact 301 rule')
+    if errors:
+        print('\n'.join(errors));raise SystemExit(f'FAILED: {len(errors)} redirect problems')
+    print(f'PASS: {len(redirects)} legacy redirects and static-host fallbacks.')

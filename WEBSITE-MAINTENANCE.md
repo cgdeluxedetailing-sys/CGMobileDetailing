@@ -52,3 +52,9 @@ After publishing, wait for the Cloudflare build, then reload the public site and
 The website’s non-Showroom mobile prices have been aligned with this catalogue. The owner approved replacing the original $419 Showroom offer with Square’s current $427 mobile / $405 drop-off pricing. The service finder now offers both booking modes with their matching service IDs. The Square catalogue also links to /refund-policy, which returned a GitHub Pages 404 during the final live check and is absent from this repository. Do not invent contractual refund terms; restore the owner-approved policy and its actual route when provided.
 
 Drop-off service IDs: Showroom FMLHV2O46EMBER3SK67M37LQ; Interior RC52Q2DLTCJC5NB26PZ7ZVR2; Exterior PRH7KV7B2VV4CBZBUTLLUHWA; Pre-Sale 7IKD3WJAVJNXZADISY3WE324; Ceramic 4JY6SPUSU5FDPBHZOVYCCFDD; Ultra RRJXLCBTDQ4NAVPMI57MANOZ.
+
+## Historical URL recovery
+
+`scripts/legacy-redirects.json` maps 22 known old website routes to their relevant current destinations. Run `python3 scripts/build_redirects.py` after editing it. `_redirects` provides exact 301 rules for hosts that support it; matching folder/index.html files provide immediate meta-refresh redirects and canonical links for GitHub Pages, which does not consume `_redirects`. These fallback pages are intentionally excluded from the sitemap. Verify the live route after deployment; do not claim an HTTP 301 when the host is using the HTML fallback.
+
+Only use redirects for genuine page moves. Keep removed carts, internal artefacts, unverified service locations and unavailable policies out of the mapping. Do not redirect unrelated missing pages to the homepage just to reduce an error count. Restore approved policy content separately when available. Google's indexing reports reflect earlier crawls and do not clear immediately after publication.
